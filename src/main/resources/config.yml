@@ -1,0 +1,7 @@
+tytul: "LORIMC.PL"
+kolor-tytulu: "#FFAA00"
+stopka: "www.lorimc.pl"
+# Nazwy rang dokladnie jak w pluginie Rangi. Reszta trafia do "Gracze".
+grupy:
+  administracja: ["Właściciel", "Dev", "Admin", "Mod", "Helper", "TestHelper", "Budowlaniec"]
+  vip: ["VIP", "SVIP", "Sponsor", "Lori"]
