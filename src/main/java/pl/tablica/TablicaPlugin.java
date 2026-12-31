@@ -114,7 +114,7 @@ public final class TablicaPlugin extends JavaPlugin {
                 Component.empty(),
                 wiersz("Nick: ", Component.text(p.getName(), NamedTextColor.WHITE)),
                 wiersz("Ranga: ", ranga == null ? Component.text("Gracz", NamedTextColor.GRAY) : ranga.prefix()),
-                wiersz("Kasa: ", Component.text(v == null ? "-" : String.format("%,.0f$", v.saldo(p)),
+                wiersz("Kasa: ", Component.text(v == null ? "-" : skrot(v.saldo(p)) + "$",
                         NamedTextColor.GREEN)),
                 Component.text(""),
                 wiersz("Online: ", Component.text(Bukkit.getOnlinePlayers().size() + "/" + Bukkit.getMaxPlayers(),
@@ -127,6 +127,16 @@ public final class TablicaPlugin extends JavaPlugin {
             s.setScore(linie.size() - i);
             s.customName(linie.get(i));
         }
+    }
+
+    /** Od 10 000 skrot: 10k, 12.5k, 1.2m, 3b. Zawsze w dol, zeby nie zawyzac. */
+    static String skrot(double kwota) {
+        long n = (long) Math.floor(kwota);
+        if (n < 10_000) return Long.toString(n);
+        long dzielnik = n >= 1_000_000_000L ? 1_000_000_000L : n >= 1_000_000 ? 1_000_000 : 1_000;
+        String litera = dzielnik == 1_000_000_000L ? "b" : dzielnik == 1_000_000 ? "m" : "k";
+        long dziesiate = n / (dzielnik / 10);
+        return dziesiate / 10 + (dziesiate % 10 == 0 ? "" : "." + dziesiate % 10) + litera;
     }
 
     private static Component wiersz(String opis, Component wartosc) {
